@@ -1,0 +1,139 @@
+@use 'variables' as *;
+
+// =====================================================
+// Reader — immersive fullscreen overlay
+// =====================================================
+
+body.reader-active {
+  .sidebar,
+  .bottom-nav {
+    display: none;
+  }
+}
+
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: #07090e;
+
+  /* ---------- Top bar (glass) ---------- */
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    padding: $sp-1 $sp-3;
+    padding-top: calc(#{$sp-1} + env(safe-area-inset-top));
+    z-index: 2;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: $sp-1;
+  }
+
+  &__indicator {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $text-muted;
+    font-variant-numeric: tabular-nums;
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
+
+  /* ---------- Stage ---------- */
+
+  &__stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+
+    &--scroll {
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    &--page {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: $sp-2;
+    }
+  }
+
+  &__frame {
+    display: flex;
+    justify-content: center;
+    min-height: 200px;
+
+    img {
+      width: min(100%, 860px);
+      height: auto;
+      background: $surface;
+    }
+  }
+
+  &__page-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: $radius-sm;
+    will-change: transform, opacity;
+  }
+
+  /* Invisible tap zones for page mode */
+  &__zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 34%;
+    z-index: 1;
+
+    &--prev { left: 0; cursor: w-resize; }
+    &--next { right: 0; cursor: e-resize; }
+  }
+
+  /* ---------- End of chapter ---------- */
+
+  &__end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $sp-2;
+    padding: $sp-6 $sp-3;
+    color: $text-muted;
+    font-weight: 600;
+  }
+
+  &__end-actions {
+    display: flex;
+    gap: $sp-2;
+  }
+
+  /* ---------- Bottom bar ---------- */
+
+  &__bottombar {
+    display: flex;
+    justify-content: space-between;
+    gap: $sp-2;
+    padding: $sp-2 $sp-3;
+    padding-bottom: calc(#{$sp-2} + env(safe-area-inset-bottom));
+    z-index: 2;
+  }
+}

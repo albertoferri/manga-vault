@@ -1,0 +1,109 @@
+@use 'variables' as *;
+
+// =====================================================
+// Base / reset / typography
+// =====================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: $font-stack;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba($accent, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 100%, rgba($accent-2, 0.08), transparent 55%),
+    $bg;
+  color: $text;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; // the .main panel scrolls, not the body
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 $sp-2;
+}
+
+p {
+  margin: 0 0 $sp-2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+::selection {
+  background: rgba($accent, 0.4);
+}
+
+// Slim, soft scrollbars.
+// Firefox / modern Chrome use the standard properties (guarded by @supports
+// so unsupported browsers skip them); WebKit/Blink use ::-webkit-scrollbar.
+@supports (scrollbar-width: thin) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Glassmorphism — used ONLY on headers / modal-like surfaces
+.glass {
+  background: $glass-bg;
+  -webkit-backdrop-filter: blur($glass-blur);
+  backdrop-filter: blur($glass-blur);
+  border: 1px solid $glass-border;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate__animated {
+    animation: none !important;
+  }
+}

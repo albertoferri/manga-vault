@@ -1,0 +1,103 @@
+@use 'variables' as *;
+
+// =====================================================
+// Responsive behaviour
+//  - desktop: full sidebar + content
+//  - tablet (<= lg): icon-only sidebar
+//  - mobile (<= md): bottom navigation + edge-to-edge pages
+// =====================================================
+
+@media (max-width: $bp-lg) {
+  .sidebar {
+    flex-basis: $sidebar-collapsed;
+    width: $sidebar-collapsed;
+
+    .sidebar__name,
+    .nav-link span {
+      display: none;
+    }
+
+    .sidebar__toggle {
+      display: none;
+    }
+  }
+
+  .main {
+    padding: $sp-4 $sp-4 $sp-6;
+  }
+}
+
+@media (max-width: $bp-md) {
+  .sidebar {
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+  }
+
+  .main {
+    padding: $sp-3 $sp-3 calc(#{$bottom-nav-height} + #{$sp-6});
+  }
+
+  .hero {
+    padding: $sp-5 $sp-4;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: $sp-3 $sp-2;
+  }
+
+  .card-row {
+    grid-auto-columns: 132px;
+  }
+
+  .detail__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: $sp-4;
+  }
+
+  .detail__cover {
+    flex-basis: auto;
+    width: 180px;
+  }
+
+  .detail__tags,
+  .detail__actions {
+    justify-content: center;
+  }
+
+  .detail-loading {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chapter-row__main {
+    grid-template-columns: 70px 1fr auto;
+  }
+
+  .chapter-row__meta {
+    display: none;
+  }
+
+  .progress-card {
+    flex-wrap: wrap;
+
+    &__actions {
+      width: 100%;
+
+      .btn {
+        flex: 1;
+      }
+    }
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $sp-1;
+  }
+}

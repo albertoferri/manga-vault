@@ -1,0 +1,25 @@
+{
+  "name": "manga-vault",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MangaVault — premium manga search, reader and tracker SPA (MangaDex API, local-first).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "bootstrap": "^5.3.3",
+    "gsap": "^3.12.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "sass": "^1.80.0",
+    "vite": "^5.4.10"
+  }
+}
